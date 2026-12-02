@@ -1,4 +1,4 @@
-const CACHE = 'daves-roulette-v89';
+const CACHE = 'daves-roulette-v90';
 const CORE = ['./index.html', './manifest.json', './icon-180.png', './icon-512.png'];
 
 self.addEventListener('install', e => {
