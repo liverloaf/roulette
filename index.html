@@ -111,7 +111,7 @@ body.panelmode #wheel{display:none}
 .histlbl{font-size:10.5px;color:var(--muted);text-align:center;white-space:nowrap}
 .hist{display:flex;gap:3px;flex-wrap:nowrap;justify-content:center;height:20px;flex:none;overflow:hidden;width:100%}
 .pill{flex:none;min-width:20px;height:20px;padding:0 4px;border-radius:10px;color:#fff;font-size:10.5px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;font-variant-numeric:tabular-nums}
-.small{display:flex;gap:8px;justify-content:flex-start;flex-wrap:wrap;margin:0 0 10px}
+.small{display:flex;gap:8px;justify-content:flex-start;flex-wrap:wrap;margin:0 0 10px}.small[hidden]{display:none}
 .ghost{background:transparent;color:var(--cream);border:1px solid rgba(241,239,232,.45);border-radius:7px;padding:5px 8px;font-size:11px;white-space:nowrap}
 .ghost:disabled,.mini:disabled,.slot:disabled,.acts button:disabled,#spin:disabled{opacity:.4}
 #right{flex:1;min-width:0;min-height:0;display:flex;flex-direction:column;gap:8px}
@@ -538,7 +538,7 @@ const RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').match
 const dpr=window.devicePixelRatio||1;
 let CW=40,CH=44,OH=26;
 const EMPTY6=()=>[null,null,null,null,null,null];
-const VERSION='100';let auto=null;
+const VERSION='101';let auto=null;
 const CHIPSET=[0.5,1,2,3,5,10,25,50,100,500],DEN0=[1,5,10,25,50,100];let DEN=DEN0.slice();
 const HEAD=[
 {k:'net',n:'Net',g:'Money',d:'Your true win or loss, counting money you added',x:'Balance plus the chips on the table, minus everything you have put in (starting bank and every reload). Green with a plus means you are ahead; red with a minus means you are behind. Example: start with $100, reload $100, balance now $150. Net reads −50.'},
