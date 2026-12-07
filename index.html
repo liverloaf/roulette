@@ -537,7 +537,7 @@ const RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').match
 const dpr=window.devicePixelRatio||1;
 let CW=40,CH=44,OH=26;
 const EMPTY6=()=>[null,null,null,null,null,null];
-const VERSION='98';let auto=null;
+const VERSION='99';let auto=null;
 const CHIPSET=[0.5,1,2,3,5,10,25,50,100,500],DEN0=[1,5,10,25,50,100];let DEN=DEN0.slice();
 const HEAD=[
 {k:'net',n:'Net',g:'Money',d:'Your true win or loss, counting money you added',x:'Balance plus the chips on the table, minus everything you have put in (starting bank and every reload). Green with a plus means you are ahead; red with a minus means you are behind. Example: start with $100, reload $100, balance now $150. Net reads −50.'},
@@ -1267,7 +1267,7 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(draw);
 var small={a:1,an:1,and:1,as:1,at:1,but:1,by:1,for:1,in:1,of:1,on:1,or:1,per:1,the:1,to:1};
 function tc(t){return t.replace(/[A-Za-z][A-Za-z']*/g,function(w,pos){var pre=t.slice(0,pos);var first=!/[A-Za-z]/.test(pre)||/:\s*$/.test(pre);var lw=w.toLowerCase();if(pos>0&&/[0-9]/.test(t.charAt(pos-1)))return w;if(!first&&small[lw])return lw;return w.charAt(0).toUpperCase()+w.slice(1);});}
 function titles(root,sel){var els=root.querySelectorAll(sel);for(var k=0;k<els.length;k++){var w=document.createTreeWalker(els[k],NodeFilter.SHOW_TEXT),n;while(n=w.nextNode()){var v=tc(n.nodeValue);if(v!==n.nodeValue)n.nodeValue=v;}}}
-var HEAD='h3,.hgrp',FIXED='h2,.sthead,.frow,script,style';
+var HEAD='h3,.hgrp',FIXED='h2,.sthead,.frow,script,style,.hxlayer';
 function blank(e){return e.hidden||(e.textContent.trim()===''&&!e.querySelector('input,canvas,svg,img,table,button,select,textarea')&&!e.matches('input,canvas,svg,img,table,button'));}
 function group(c){var kids=[].slice.call(c.children),groups=[],cur=null;
  kids.forEach(function(k){
@@ -1278,7 +1278,9 @@ function group(c){var kids=[].slice.call(c.children),groups=[],cur=null;
   cur.push(k);});
  groups.forEach(function(g){if(g.every(blank))return;var d=document.createElement('div');d.className='osec';c.insertBefore(d,g[0]);g.forEach(function(e){d.appendChild(e);});});}
 function setup(id,band,sel){var op=document.getElementById(id);if(!op)return;var f=op.querySelector('.fcard');if(!f)return;
- var mo=new MutationObserver(run);
+ function hxOnly(n){return n&&n.nodeType===1&&(n.classList.contains('hxlayer')||!!n.closest('.hxlayer'));}
+ function mine(recs){return recs&&recs.length&&recs.every(function(r){var t=r.target.nodeType===1?r.target:r.target.parentElement;if(hxOnly(t))return true;var ns=[].slice.call(r.addedNodes).concat([].slice.call(r.removedNodes));return ns.length>0&&ns.every(hxOnly);});}
+ var mo=new MutationObserver(function(recs){if(mine(recs))return;run();});
  function run(){mo.disconnect();try{
    if(band){[].slice.call(f.querySelectorAll('.osec')).forEach(function(d){while(d.firstChild)d.parentNode.insertBefore(d.firstChild,d);d.remove();});group(f);var secs=f.querySelectorAll('.osec');for(var i=0;i<secs.length;i++)secs[i].classList.toggle('alt',i%2===1);}
    titles(op,sel);
