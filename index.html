@@ -536,7 +536,7 @@ const RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').match
 const dpr=window.devicePixelRatio||1;
 let CW=40,CH=44,OH=26;
 const EMPTY6=()=>[null,null,null,null,null,null];
-const VERSION='96';let auto=null;
+const VERSION='97';let auto=null;
 const CHIPSET=[0.5,1,2,3,5,10,25,50,100,500],DEN0=[1,5,10,25,50,100];let DEN=DEN0.slice();
 const HEAD=[
 {k:'net',n:'Net',g:'Money',d:'Your true win or loss, counting money you added',x:'Balance plus the chips on the table, minus everything you have put in (starting bank and every reload). Green with a plus means you are ahead; red with a minus means you are behind. Example: start with $100, reload $100, balance now $150. Net reads −50.'},
@@ -661,7 +661,7 @@ if(nearH&&hy>=1&&hy<=2){const a=3*c+(3-hy);return{key:'sp'+a+'-'+(a+1),nums:[a,a
 const n=3*c+(3-r);return{key:'s'+n,nums:[n],pay:35};}
 grid.addEventListener('click',e=>{if(e.target.closest('.ob'))return;const rc=grid.getBoundingClientRect();const s=spot(e.clientX-rc.left,e.clientY-rc.top);if(s)place(s);});
 function msg(t,kind){const m=$('msg');m.textContent=t;m.className=kind||'';}
-function place(s){if(spinning||!s||!Array.isArray(s.nums)||typeof s.pay!=='number')return;const chip=state.chip;if(chip>state.balance){msg('Not enough chips. Reload below if you need more.','bad');return;}state.balance-=chip;const b=bets.get(s.key)||{key:s.key,nums:s.nums,pay:s.pay,amount:0};b.amount+=chip;bets.set(s.key,b);stack.push({key:s.key,amount:chip});render();}
+function place(s){if(spinning||!s||!Array.isArray(s.nums)||typeof s.pay!=='number')return;const chip=state.chip;if(chip>state.balance){msg('Not enough chips. Reload below if you need more.','bad');return;}state.balance-=chip;const b=bets.get(s.key)||{key:s.key,nums:s.nums,pay:s.pay,amount:0};b.amount+=chip;bets.set(s.key,b);stack.push({key:s.key,amount:chip});render();msg(`${spotName(b)} · $${money(b.amount)} on it`,'');}
 function render(){document.querySelectorAll('.chip').forEach(e=>e.remove());let tot=0;
 bets.forEach(b=>{tot+=b.amount;const d=document.createElement('div');d.className='chip';d.textContent=fmt(b.amount);d.style.background=chipColor(b.amount);d.style.color=b.amount<5?'#262624':'#fff';
 if(outEl[b.key]){d.style.left='50%';d.style.top='50%';outEl[b.key].appendChild(d);}else{const p=posFor(b.key);if(!p)return;d.style.left=p[0]+'px';d.style.top=p[1]+'px';grid.appendChild(d);}});
