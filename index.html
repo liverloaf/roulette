@@ -234,6 +234,8 @@ body.simmode #spin{background:var(--gold);border-color:var(--gold);color:#14301a
 .sth{font-family:var(--display);font-weight:500;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin:14px 0 7px;display:flex;align-items:center;gap:10px}
 .sth::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(243,193,104,.55),rgba(243,193,104,0))}
 .dzw .tile.lead{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold) inset}.dzw .tile .v small{font-size:.6em;color:var(--muted);margin-left:4px}.dzw .dzb{height:6px;border-radius:3px;background:rgba(241,239,232,.12);margin-top:5px;overflow:hidden}.dzw .dzb span{display:block;height:100%;background:var(--gold)}.sth .ghost{margin-left:auto;height:26px;padding:0 9px;font-size:11px;letter-spacing:0;text-transform:none;font-family:var(--body)}
+.sth #dzshown+#dzreset{margin-left:0}
+.sth .dzn{font-family:var(--body);font-size:12px;letter-spacing:0;text-transform:none;font-weight:700;padding:3px 9px;border-radius:999px;background:rgba(243,193,104,.18);border:1px solid rgba(243,193,104,.6);white-space:nowrap}
 .stgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}.stgrid.g3{grid-template-columns:repeat(3,1fr)}
 .tile{background:linear-gradient(160deg,rgba(243,193,104,.13),rgba(241,239,232,.03) 60%);border:1px solid rgba(243,193,104,.26);border-radius:11px;padding:7px 9px 6px;min-width:0}
 .tile .k{font-size:9.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -538,7 +540,7 @@ const RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').match
 const dpr=window.devicePixelRatio||1;
 let CW=40,CH=44,OH=26;
 const EMPTY6=()=>[null,null,null,null,null,null];
-const VERSION='102';let auto=null;
+const VERSION='104';let auto=null;
 const CHIPSET=[0.5,1,2,3,5,10,25,50,100,500],DEN0=[1,5,10,25,50,100];let DEN=DEN0.slice();
 const HEAD=[
 {k:'net',n:'Net',g:'Money',d:'Your true win or loss, counting money you added',x:'Balance plus the chips on the table, minus everything you have put in (starting bank and every reload). Green with a plus means you are ahead; red with a minus means you are behind. Example: start with $100, reload $100, balance now $150. Net reads −50.'},
@@ -1107,11 +1109,13 @@ function dzCount(z,n){const k=String(n);if(k==='0'||k==='00'){z.g++;z.lg=z.n;}el
 function dzAdd(n){const fresh=!state.dz||!Array.isArray(state.dz.c)||state.dz.c.length!==3;const z=dzNorm();if(!fresh)dzCount(z,n);}
 function dzReset(){state.dz={c:[0,0,0],g:0,n:0,since:Date.now(),last:[-1,-1,-1],lg:-1};}
 function dzHTML(){const z=dzNorm(),N=z.n,mx=Math.max(...z.c),names=['1st 12','2nd 12','3rd 12'],rng=['1 to 12','13 to 24','25 to 36'],dry=i=>z.last[i]<0?N:N-1-z.last[i],d=new Date(z.since||Date.now());
-let h=`<h3 class="sth">Dozens · which twelve is hitting<button class="ghost" id="dzreset">Reset dozens</button></h3>`;
+const sn=!!state.opts.dzShowN;
+let h=`<h3 class="sth">Dozens · which twelve is hitting${sn&&N?`<span class="dzn">Based on ${N.toLocaleString()} spin${N===1?'':'s'}</span>`:''}<button class="ghost" id="dzshown">${sn?'Hide spin count':'Show spin count'}</button><button class="ghost" id="dzreset">Reset dozens</button></h3>`;
 if(!N)return h+`<p class="stnote">Counting starts with your next spin.</p>`;
 const lead=z.c.filter(c=>c===mx).length===1&&mx>0?z.c.indexOf(mx):-1;
-h+=`<div class="stgrid dzw">${z.c.map((c,i)=>`<div class="tile${i===lead?' lead up':''}"><div class="k">${names[i]} · ${rng[i]}${i===lead?' · MOST':''}</div><div class="v">${c}<small>${(100*c/N).toFixed(1)}%</small></div><div class="s">${dry(i)?dry(i)+' spin'+(dry(i)===1?'':'s')+' since last hit':'hit last spin'}</div><div class="dzb"><span style="width:${mx?Math.round(100*c/mx):0}%"></span></div></div>`).join('')}<div class="tile"><div class="k">0 / 00</div><div class="v">${z.g}<small>${(100*z.g/N).toFixed(1)}%</small></div><div class="s">${z.lg<0?N:N-1-z.lg} since last green</div></div></div>`;
+h+=`<div class="stgrid dzw">${z.c.map((c,i)=>`<div class="tile${i===lead?' lead up':''}"><div class="k">${names[i]} · ${rng[i]}${i===lead?' · MOST':''}</div><div class="v">${c}<small>${sn?'of '+N.toLocaleString()+' · ':''}${(100*c/N).toFixed(1)}%</small></div><div class="s">${dry(i)?dry(i)+' spin'+(dry(i)===1?'':'s')+' since last hit':'hit last spin'}</div><div class="dzb"><span style="width:${mx?Math.round(100*c/mx):0}%"></span></div></div>`).join('')}<div class="tile"><div class="k">0 / 00</div><div class="v">${z.g}<small>${sn?'of '+N.toLocaleString()+' · ':''}${(100*z.g/N).toFixed(1)}%</small></div><div class="s">${z.lg<0?N:N-1-z.lg} since last green</div></div></div>`;
 h+=`<p class="stnote">${N.toLocaleString()} spin${N===1?'':'s'} since ${d.toLocaleDateString(undefined,{month:'short',day:'numeric'})}. A fair wheel lands each dozen 31.6% of the time. Reset dozens clears only this section.</p>`;return h;}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#dzshown');if(!b)return;state.opts.dzShowN=!state.opts.dzShowN;save();const c=$('statpanel').querySelector('.fcard'),top=c?c.scrollTop:0;$('statbody').innerHTML=statsHTML();if(c)c.scrollTop=top;});
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#dzreset');if(!b||spinning)return;if(b.dataset.arm!=='1'){b.dataset.arm='1';b.textContent='Tap again to reset';b.style.borderColor='var(--lose)';b.style.color='var(--lose)';setTimeout(()=>{if(b.isConnected&&b.dataset.arm==='1'){b.dataset.arm='';b.textContent='Reset dozens';b.style.borderColor='';b.style.color='';}},4000);return;}dzReset();save();const c=$('statpanel').querySelector('.fcard'),top=c?c.scrollTop:0;$('statbody').innerHTML=statsHTML();if(c)c.scrollTop=top;$('statresetnote').textContent='Dozens reset. Counting starts over from your next spin.';});
 /* ---------- Simulator page ---------- */
 const SIMM=[['flat','Flat','Same bet every spin'],['stepup','Step-up','+1 level after a win, up to 3; back to base after a loss'],['mart','Martingale','Double after a loss; back to base after a win'],['dal','D’Alembert','+1 level after a loss, −1 after a win'],['paroli','Paroli','Double after a win, bank it after 3 in a row; back to base after a loss'],['switch','Switch after 3','Flat bet; move to your next saved set after 3 losses in a row']];
