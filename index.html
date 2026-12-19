@@ -540,7 +540,7 @@ const RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').match
 const dpr=window.devicePixelRatio||1;
 let CW=40,CH=44,OH=26;
 const EMPTY6=()=>[null,null,null,null,null,null];
-const VERSION='105';let auto=null;
+const VERSION='106';let auto=null;
 const CHIPSET=[0.5,1,2,3,5,10,25,50,100,500],DEN0=[1,5,10,25,50,100];let DEN=DEN0.slice();
 const HEAD=[
 {k:'net',n:'Net',g:'Money',d:'Your true win or loss, counting money you added',x:'Balance plus the chips on the table, minus everything you have put in (starting bank and every reload). Green with a plus means you are ahead; red with a minus means you are behind. Example: start with $100, reload $100, balance now $150. Net reads −50.'},
@@ -1284,12 +1284,16 @@ function group(c){var kids=[].slice.call(c.children),groups=[],cur=null;
   if(k.matches(HEAD)||!cur){cur=[];groups.push(cur);}
   cur.push(k);});
  groups.forEach(function(g){if(g.every(blank))return;var d=document.createElement('div');d.className='osec';c.insertBefore(d,g[0]);g.forEach(function(e){d.appendChild(e);});});}
+/* Build 106: regroup only when the sections would change. Moving the rows on every keystroke took focus off the box and closed the number pad. */
+function kidsOf(c){var out=[];[].slice.call(c.children).forEach(function(k){if(k.classList.contains('osec'))[].push.apply(out,[].slice.call(k.children));else out.push(k);});return out;}
+function plan(c,all){var groups=[],cur=null;kidsOf(c).forEach(function(k){if(k.matches(FIXED)){cur=null;return;}if(!k.matches(HEAD)&&k.querySelector(HEAD)){plan(k,all);cur=null;return;}if(k.matches(HEAD)||!cur){cur=[];groups.push(cur);}cur.push(k);});groups.forEach(function(g){if(!g.every(blank))all.push(g);});return all;}
+function same(f){var want=plan(f,[]);if(f.querySelectorAll('.osec').length!==want.length)return false;return want.every(function(g){var d=g[0].parentNode;if(!d||!d.classList||!d.classList.contains('osec')||d.children.length!==g.length)return false;for(var i=0;i<g.length;i++)if(d.children[i]!==g[i])return false;return true;});}
 function setup(id,band,sel){var op=document.getElementById(id);if(!op)return;var f=op.querySelector('.fcard');if(!f)return;
  function hxOnly(n){return n&&n.nodeType===1&&(n.classList.contains('hxlayer')||!!n.closest('.hxlayer'));}
  function mine(recs){return recs&&recs.length&&recs.every(function(r){var t=r.target.nodeType===1?r.target:r.target.parentElement;if(hxOnly(t))return true;var ns=[].slice.call(r.addedNodes).concat([].slice.call(r.removedNodes));return ns.length>0&&ns.every(hxOnly);});}
  var mo=new MutationObserver(function(recs){if(mine(recs))return;run();});
  function run(){mo.disconnect();try{
-   if(band){[].slice.call(f.querySelectorAll('.osec')).forEach(function(d){while(d.firstChild)d.parentNode.insertBefore(d.firstChild,d);d.remove();});group(f);var secs=f.querySelectorAll('.osec');for(var i=0;i<secs.length;i++)secs[i].classList.toggle('alt',i%2===1);}
+   if(band){if(!same(f)){var ae=document.activeElement,ss=null,se=null;try{ss=ae.selectionStart;se=ae.selectionEnd;}catch(e){}[].slice.call(f.querySelectorAll('.osec')).forEach(function(d){while(d.firstChild)d.parentNode.insertBefore(d.firstChild,d);d.remove();});group(f);if(ae&&ae!==document.activeElement&&op.contains(ae)&&ae.focus){try{ae.focus({preventScroll:true});if(ss!==null)ae.setSelectionRange(ss,se);}catch(e){}}}var secs=f.querySelectorAll('.osec');for(var i=0;i<secs.length;i++)secs[i].classList.toggle('alt',i%2===1);}
    titles(op,sel);
  }catch(e){}mo.observe(op,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['hidden']});}
  run();}
