@@ -249,7 +249,7 @@ body.simmode #spin{background:var(--gold);border-color:var(--gold);color:#14301a
 .sparkcap{display:flex;justify-content:space-between;gap:8px;font-size:10px;color:var(--muted);font-variant-numeric:tabular-nums;flex-wrap:wrap}
 .sets th,.sets td{text-align:right}.sets th:first-child,.sets td:first-child{text-align:left}
 .heat{display:grid;grid-template-columns:1.15fr repeat(12,1fr);grid-template-rows:repeat(6,15px);gap:2px;font-variant-numeric:tabular-nums}
-.hc{position:relative;border-radius:4px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1;background:linear-gradient(rgba(243,193,104,calc(var(--a)*.92)),rgba(243,193,104,calc(var(--a)*.92))),rgba(0,0,0,.28);border-bottom:3px solid #262624;min-width:0}
+.hc{position:relative;border-radius:4px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1;background:var(--hb,#24467e);border-bottom:3px solid #262624;min-width:0}
 .hc.r{border-bottom-color:#c2413b}.hc.g{border-bottom-color:#4f9a34}.hc.b{border-bottom-color:#0c0c0b}
 .hc b{font-family:var(--display);font-weight:500;font-size:12.5px;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.7)}.hc i{font-style:normal;font-size:8.5px;color:rgba(255,255,255,.85);text-shadow:0 1px 2px rgba(0,0,0,.7)}
 .lists{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:9px}.lk{font-size:9.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
@@ -540,7 +540,7 @@ const RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').match
 const dpr=window.devicePixelRatio||1;
 let CW=40,CH=44,OH=26;
 const EMPTY6=()=>[null,null,null,null,null,null];
-const VERSION='104';let auto=null;
+const VERSION='105';let auto=null;
 const CHIPSET=[0.5,1,2,3,5,10,25,50,100,500],DEN0=[1,5,10,25,50,100];let DEN=DEN0.slice();
 const HEAD=[
 {k:'net',n:'Net',g:'Money',d:'Your true win or loss, counting money you added',x:'Balance plus the chips on the table, minus everything you have put in (starting bank and every reload). Green with a plus means you are ahead; red with a minus means you are behind. Example: start with $100, reload $100, balance now $150. Net reads −50.'},
@@ -971,8 +971,8 @@ h+=`<h3 class="sth">Money</h3><div class="stgrid">${tile('Total bet','$'+money(d
 /* saved sets */
 /* wheel */
 h+=`<h3 class="sth">The wheel · ${d.N.toLocaleString()} spins</h3>`;if(!d.N){h+=`<p class="stnote">No spins yet.</p>`;return h+(tgSolo()?tgHTML():setsHTML())+patHTML();}
-const mxc=Math.max(1,...ALLKEYS.map(k=>d.cnt[k]||0)),cell=(k,st)=>{const c=d.cnt[k]||0;return `<div class="hc ${colOf(k)}" style="${st||''}--a:${(c/mxc).toFixed(3)}"><b>${k}</b><i>${c}</i></div>`;};let hb=cell('00','grid-column:1;grid-row:1/4;')+cell('0','grid-column:1;grid-row:4/7;');for(let c=0;c<12;c++)for(let r=0;r<3;r++){const n=3*c+3-r;hb+=cell(String(n),`grid-column:${c+2};grid-row:${2*r+1}/${2*r+3};`);}
-h+=`<div class="heat">${hb}</div><p class="stnote">Brighter gold = hit more often. The small number is how many times it has hit.</p>`;
+const mxc=Math.max(1,...ALLKEYS.map(k=>d.cnt[k]||0)),mnc=Math.min(...ALLKEYS.map(k=>d.cnt[k]||0)),HS=['#24467e','#3f93c4','#e0b000','#ec6a0c','#b81d16'],heatCol=t=>HS[Math.min(4,Math.floor(t*5))],cell=(k,st)=>{const c=d.cnt[k]||0,t=mxc>mnc?(c-mnc)/(mxc-mnc):.5;return `<div class="hc ${colOf(k)}" style="${st||''}--a:${(c/mxc).toFixed(3)};--hb:${heatCol(t)}"><b>${k}</b><i>${c}</i></div>`;};let hb=cell('00','grid-column:1;grid-row:1/4;')+cell('0','grid-column:1;grid-row:4/7;');for(let c=0;c<12;c++)for(let r=0;r<3;r++){const n=3*c+3-r;hb+=cell(String(n),`grid-column:${c+2};grid-row:${2*r+1}/${2*r+3};`);}
+h+=`<div class="heat">${hb}</div><p class="stnote" style="display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px"><span>Coldest</span>${HS.map(c=>`<span style="display:inline-block;width:22px;height:12px;border-radius:3px;background:${c}"></span>`).join('')}<span>Hottest</span><span>· ${mnc} to ${mxc} hits. The small number is how many times it has hit.</span></p>`;
 const byHits=ALLKEYS.slice().sort((a,b)=>(d.cnt[b]||0)-(d.cnt[a]||0)||(d.last[b]??-1)-(d.last[a]??-1)),pill=(k,t)=>`<span class="np ${colOf(k)}"><b>${k}</b><i>${t}</i></span>`,since=k=>d.last[k]===undefined?d.N:d.N-1-d.last[k],sleepers=ALLKEYS.slice().sort((a,b)=>since(b)-since(a));
 h+=`<div class="lists"><div><div class="lk">Most hit</div>${byHits.slice(0,5).map(k=>pill(k,(d.cnt[k]||0)+'×')).join('')}</div><div><div class="lk">Least hit</div>${byHits.slice(-5).reverse().map(k=>pill(k,(d.cnt[k]||0)+'×')).join('')}</div><div><div class="lk">Sleepers · spins since last hit</div>${sleepers.slice(0,5).map(k=>pill(k,d.last[k]===undefined?'never':since(k))).join('')}</div></div>`;
 let red=0,black=0,green=0,odd=0,even=0,lo=0,hi=0;const dz=[0,0,0],cl=[0,0,0];ALLKEYS.forEach(k=>{const c=d.cnt[k]||0;if(k==='0'||k==='00'){green+=c;return;}const n=+k;if(reds.includes(n))red+=c;else black+=c;if(n%2)odd+=c;else even+=c;if(n<=18)lo+=c;else hi+=c;dz[Math.floor((n-1)/12)]+=c;cl[(n-1)%3]+=c;});
