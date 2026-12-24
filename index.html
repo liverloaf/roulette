@@ -303,6 +303,7 @@ html.deskfit{background:#0b1a0e}html.deskfit body{box-shadow:0 0 40px rgba(0,0,0
     <div class="stat" data-h="winpct"><span class="l">Win %</span><span class="v" id="hv_winpct">–</span></div>
     <div class="stat" data-h="peak"><span class="l">Peak</span><span class="v" id="hv_peak">–</span></div>
     <div class="stat" data-h="offpeak"><span class="l">Off peak</span><span class="v" id="hv_offpeak">–</span></div>
+    <div class="stat" data-h="offpct"><span class="l">Off peak %</span><span class="v" id="hv_offpct">–</span></div>
     <div class="stat" data-h="best"><span class="l">Best win</span><span class="v" id="hv_best">–</span></div>
     <div class="stat" data-h="walk"><span class="l">Walk</span><span class="v" id="hv_walk">–</span></div>
     <div class="stat" data-h="runpct"><span class="l">Run %</span><span class="v" id="hv_runpct">–</span></div>
@@ -547,7 +548,7 @@ const RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').match
 const dpr=window.devicePixelRatio||1;
 let CW=40,CH=44,OH=26;
 const EMPTY6=()=>[null,null,null,null,null,null];
-const VERSION='109';let auto=null;
+const VERSION='110';let auto=null;
 const CHIPSET=[0.5,1,2,3,5,10,25,50,100,500],DEN0=[1,5,10,25,50,100];let DEN=DEN0.slice();
 const HEAD=[
 {k:'net',n:'Net',g:'Money',d:'Your true win or loss, counting money you added',x:'Balance plus the chips on the table, minus everything you have put in (starting bank and every reload). Green with a plus means you are ahead; red with a minus means you are behind. Example: start with $100, reload $100, balance now $150. Net reads −50.'},
@@ -559,6 +560,7 @@ const HEAD=[
 {k:'winpct',n:'Win %',g:'Money',d:'Share of your spins that won',x:'Winning spins divided by spins with a bet, since you last reset statistics. Read it next to Chance: if Chance says 58% and Win % says 45%, your layouts have been running cold.'},
 {k:'peak',n:'Peak',g:'Money',d:'The best point you have reached',x:'Your highest running win or loss since you last reset statistics. +61 means that at your best you were $61 ahead.'},
 {k:'offpeak',n:'Off peak',g:'Money',d:'How far below your best you are now',x:'Peak minus where you stand now. 0 means you are sitting at your best point. A number that keeps growing means the session has turned.'},
+{k:'offpct',n:'Off peak %',g:'Money',d:'How far below your best you are now, as a percent',x:'The Off peak dollars divided by what your bank would be at your best point, counting any reloads. Start with $100, climb to $160, slip to $120, and it reads 25%, because you are $40 below $160. 0% means you are sitting at your best point. It starts over when you reset statistics.'},
 {k:'best',n:'Best win',g:'Money',d:'Your biggest single-spin win',x:'The most you have netted on one spin since you last reset statistics.'},
 {k:'walk',n:'Walk',g:'Walk-away rules',d:'Balance to quit at before any green has paid',x:'Your loss limit, shown as a balance: the money you have put in, minus your limit. The limit is $150 unless you change it under Game options, but never more than 68% of the money you have in, so it still works on a small bank. It is your only stop until a green sets your floor. After that it shows a dash, because the floor has taken over. It turns red when you are at or below it. Examples: $300 in, Walk reads 150. $220 in, Walk reads 70. $100 in, Walk reads 32.'},
 {k:'call',n:'Call',g:'Walk-away rules',d:'STAY, SWITCH or WALK, from your own rules',x:'Reads your game after every spin and gives one word. WALK, in red: your balance is at or under your Walk number, or under your Floor once a green has set one. SWITCH, in gold: the bet you are on has lost 3 spins in a row, so move to another saved slot. A win puts the count back to 0, a spin that breaks even leaves it alone, and it goes back to STAY as soon as a different saved slot is on the table. STAY, in green: neither rule has tripped. WALK beats SWITCH when both are true. It follows your rules; it cannot see the next spin. Bets that are not a saved slot all count as one bet. New game clears the count.'},
@@ -696,6 +698,7 @@ if(has('ret'))set('ret',T.bet?(100*T.paid/T.bet).toFixed(1)+'%':'–',T.bet?(T.p
 if(has('winpct'))set('winpct',T.played?Math.round(100*T.wins/T.played)+'%':'–');
 if(has('peak'))set('peak',T.played?sg(T.peak):'–');
 if(has('offpeak'))set('offpeak',T.played?money(T.peak-T.cum):'–',T.peak-T.cum>0?'var(--lose)':'');
+if(has('offpct')){let on3=0;bets.forEach(b=>on3+=b.amount);const dn=Math.max(0,T.peak-T.cum),top=state.balance+on3+dn;set('offpct',T.played&&top>0?Math.round(1000*dn/top)/10+'%':'–',T.played&&dn>0?'var(--lose)':'');}
 if(has('best'))set('best',T.bigW>0?'+'+money(T.bigW):'–',T.bigW>0?'var(--win)':'');
 if(has('longest'))set('longest',ds.longest);
 if(has('greens'))set('greens',(state.hits['0']||0)+(state.hits['00']||0));
