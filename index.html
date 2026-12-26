@@ -176,6 +176,10 @@ body.simmode #spin{background:var(--gold);border-color:var(--gold);color:#14301a
 #fliptxt{flex:1;text-align:center}
 #flipcoin.toss{animation:cointoss .5s ease-out}
 @keyframes cointoss{0%{transform:rotateX(0)}100%{transform:rotateX(1080deg)}}
+#pickbtn{justify-content:center;gap:6px;width:68px;height:30px;padding:0 6px 0 4px;border-radius:15px;font-size:13px;touch-action:manipulation}
+#picknum{flex:none;display:flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:6px;background:linear-gradient(160deg,#ffe6a8,#f3c168 55%,#b9842f);box-shadow:inset 0 0 0 1.5px rgba(90,58,10,.55);color:#3b2607;font-family:var(--display);font-size:15px;font-weight:600;line-height:1}
+#picknum.roll{opacity:.6}
+#top.tight #pickbtn{width:30px;padding:0}#top.tight #picktxt{display:none}#top.nopick #pickbtn{display:none}
 #top.tight #flipbtn{width:30px;padding:0;justify-content:center}#top.tight #fliptxt{display:none}#top.packed #flipbtn{display:none}
 @media (prefers-reduced-motion:reduce){#flipcoin.toss{animation:none}}
 .fair.gear{width:30px;height:30px;padding:0;justify-content:center;border-radius:50%}.fair.gear svg{width:18px;height:18px}.fair.gear[aria-expanded="true"]{background:rgba(243,193,104,.18)}
@@ -336,7 +340,7 @@ html.deskfit{background:#0b1a0e}html.deskfit body{box-shadow:0 0 40px rgba(0,0,0
     <div class="stat" data-h="spins"><span class="l">Spins</span><span class="v" id="hv_spins">–</span></div>
     <div class="stat" data-h="hot"><span class="l">Hot</span><span class="v" id="hv_hot">–</span></div>
     <div class="stat" data-h="cold"><span class="l">Cold</span><span class="v" id="hv_cold">–</span></div>
-    <span class="badges"><button class="fair" id="simexit" hidden style="border-color:var(--gold);color:var(--gold);font-weight:700;padding:0 10px;height:34px;border-radius:9px;margin-right:6px;white-space:nowrap">Exit sim</button><button class="fair" id="flipbtn" aria-label="Flip a coin" title="Flip a coin"><span id="flipcoin" aria-hidden="true">?</span><span id="fliptxt" role="status">Flip</span></button><button class="fair gear" id="gearbtn" aria-haspopup="menu" aria-expanded="false" aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h0a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h0a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v0a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></span>
+    <span class="badges"><button class="fair" id="simexit" hidden style="border-color:var(--gold);color:var(--gold);font-weight:700;padding:0 10px;height:34px;border-radius:9px;margin-right:6px;white-space:nowrap">Exit sim</button><button class="fair" id="pickbtn" aria-label="Pick a random number from 1 to 3" title="Random 1 to 3"><span id="picknum" aria-hidden="true">?</span><span id="picktxt" aria-hidden="true">1–3</span></button><button class="fair" id="flipbtn" aria-label="Flip a coin" title="Flip a coin"><span id="flipcoin" aria-hidden="true">?</span><span id="fliptxt" role="status">Flip</span></button><button class="fair gear" id="gearbtn" aria-haspopup="menu" aria-expanded="false" aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h0a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h0a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v0a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></span>
   </header>
   <div id="main">
     <aside id="left" aria-label="Wheel and results">
@@ -556,7 +560,7 @@ const RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').match
 const dpr=window.devicePixelRatio||1;
 let CW=40,CH=44,OH=26;
 const EMPTY6=()=>[null,null,null,null,null,null];
-const VERSION='111';let auto=null;
+const VERSION='112';let auto=null;
 const CHIPSET=[0.5,1,2,3,5,10,25,50,100,500],DEN0=[1,5,10,25,50,100];let DEN=DEN0.slice();
 const HEAD=[
 {k:'net',n:'Net',g:'Money',d:'Your true win or loss, counting money you added',x:'Balance plus the chips on the table, minus everything you have put in (starting bank and every reload). Green with a plus means you are ahead; red with a minus means you are behind. Example: start with $100, reload $100, balance now $150. Net reads −50.'},
@@ -1008,7 +1012,7 @@ $('gearmenu').addEventListener('click',()=>gearClose());
 document.addEventListener('click',e=>{if(e.target&&e.target.id==='hx')return;if(!$('gearmenu').hidden&&!(e.target.closest&&(e.target.closest('#gearmenu')||e.target.closest('#gearbtn'))))gearClose();});
 addEventListener('resize',gearClose);
 function headApply(){const on=state.opts.head;document.querySelectorAll('#top [data-h]').forEach(e=>{const k=e.dataset.h;e.hidden=k!=='bal'&&!on.includes(k);});fitTop();}
-function fitTop(){const t=$('top');t.classList.remove('tight','packed');t.style.setProperty('--hs','1');let s=1,g=0;while(t.scrollWidth>t.clientWidth+1&&s>0.62&&g++<12){s-=0.04;t.style.setProperty('--hs',s.toFixed(2));}if(t.scrollWidth>t.clientWidth+1)t.classList.add('tight');if(t.scrollWidth>t.clientWidth+1)t.classList.add('packed');}
+function fitTop(){const t=$('top');t.classList.remove('tight','nopick','packed');t.style.setProperty('--hs','1');let s=1,g=0;while(t.scrollWidth>t.clientWidth+1&&s>0.62&&g++<12){s-=0.04;t.style.setProperty('--hs',s.toFixed(2));}if(t.scrollWidth>t.clientWidth+1)t.classList.add('tight');if(t.scrollWidth>t.clientWidth+1)t.classList.add('nopick');if(t.scrollWidth>t.clientWidth+1)t.classList.add('packed');}
 function headRows(){const on=state.opts.head,box=$('headrows');box.innerHTML='<div class="hrow on lock"><span class="hn">$ Balance</span><span class="hd">Your chips. Always shown.</span><span class="hs">ALWAYS</span></div>';let grp='';HEAD.forEach(({k,n,g,d})=>{if(g!==grp){grp=g;const t=document.createElement('div');t.className='hgrp';t.textContent=g;box.appendChild(t);}const b=document.createElement('button');b.className='hrow'+(on.includes(k)?' on':'');b.setAttribute('aria-pressed',on.includes(k));b.innerHTML=`<span class="hn">${n}</span><span class="hd">${d}</span><span class="hs">${on.includes(k)?'ON':'OFF'}</span>`;b.addEventListener('click',()=>{let c=state.opts.head.slice();if(c.includes(k))c=c.filter(x=>x!==k);else{if(c.length>=HEADMAX){$('headnote').textContent=HEADMAX+' is the most that fit. Turn one off first.';const card=$('headpanel').querySelector('.fcard');if(card)card.scrollTop=0;return;}c.push(k);}state.opts.head=normHead(c);$('headnote').textContent='';headRows();render();});box.appendChild(b);});$('headcount').textContent=on.length+' of '+HEADMAX+' on';}
 function guideHTML(){let s='<div class="grow"><div class="gn">$ Balance</div><div class="gd">Your chips</div><div class="gx">What you have to bet with right now. Chips sitting on the table are not counted until the spin pays or takes them. It is always shown.</div></div>',grp='';HEAD.forEach(({n,g,d,x})=>{if(g!==grp){grp=g;s+=`<h3 class="sth">${g}</h3>`;}s+=`<div class="grow"><div class="gn">${n}</div><div class="gd">${d}</div><div class="gx">${x}</div></div>`;});return s;}
 function openGuide(){$('guidebody').innerHTML=guideHTML();$('headpanel').hidden=true;$('guidepanel').hidden=false;const c=$('guidepanel').querySelector('.fcard');if(c)c.scrollTop=0;}
@@ -1353,6 +1357,26 @@ btn.addEventListener('click',function(){
   coin.classList.remove('toss');coin.classList.toggle('tails',!heads);
   coin.textContent=heads?'H':'T';txt.textContent=heads?'Heads':'Tails';
   btn.setAttribute('aria-label',(heads?'Heads':'Tails')+'. Flip again');busy=false;
+ },calm?120:500);
+});
+})();
+</script>
+<script>
+/* Random 1 to 3. Stands alone like the coin: its own random draw, and it never reads or changes the wheel, bets, bank or saved data. */
+(function(){
+var btn=document.getElementById('pickbtn'),num=document.getElementById('picknum'),busy=false;
+var calm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* 255 splits evenly by 3, so a byte of 255 is drawn again to keep all three equal. */
+function draw(){if(window.crypto&&crypto.getRandomValues){var b=new Uint8Array(1);do{crypto.getRandomValues(b);}while(b[0]===255);return b[0]%3+1;}return Math.floor(Math.random()*3)+1;}
+btn.addEventListener('click',function(){
+ if(busy)return;busy=true;
+ var n=draw(),i=0,t=null;
+ num.classList.add('roll');
+ if(calm)num.textContent='';else{num.textContent='1';t=setInterval(function(){i++;num.textContent=String(i%3+1);},70);}
+ setTimeout(function(){
+  if(t)clearInterval(t);
+  num.classList.remove('roll');num.textContent=String(n);
+  btn.setAttribute('aria-label','Picked '+n+'. Pick again from 1 to 3');busy=false;
  },calm?120:500);
 });
 })();
