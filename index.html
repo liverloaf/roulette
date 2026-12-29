@@ -348,7 +348,7 @@ html.deskfit{background:#0b1a0e}html.deskfit body{box-shadow:0 0 40px rgba(0,0,0
       <div id="numpanel" hidden aria-live="polite"><span class="npc tl"></span><span class="npc tr"></span><span class="npc bl"></span><span class="npc br"></span><div class="npk">Result</div><div class="npn" id="npn">–</div><div class="npl" id="npl">press spin</div></div>
       <div class="resrow"><div id="res" aria-live="polite"></div><button id="fsbtn" aria-label="Full screen" title="Full screen"></button></div>
       <div id="msg">Pick a chip, tap the board to bet, then spin.</div>
-      <div class="histlbl">Last spins · <span id="spins">0</span> total</div>
+      <div class="histlbl">7 hottest · <span id="spins">0</span> spins</div>
       <div class="hist" id="hist"></div>
     </aside>
     <section id="right" aria-label="Betting board and controls">
@@ -560,7 +560,7 @@ const RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').match
 const dpr=window.devicePixelRatio||1;
 let CW=40,CH=44,OH=26;
 const EMPTY6=()=>[null,null,null,null,null,null];
-const VERSION='115';let auto=null;
+const VERSION='116';let auto=null;
 const CHIPSET=[0.5,1,2,3,5,10,25,50,100,500],DEN0=[1,5,10,25,50,100];let DEN=DEN0.slice();
 const HEAD=[
 {k:'net',n:'Net',g:'Money',d:'Your true win or loss, counting money you added',x:'Balance plus the chips on the table, minus everything you have put in (starting bank and every reload). Green with a plus means you are ahead; red with a minus means you are behind. Example: start with $100, reload $100, balance now $150. Net reads −50.'},
@@ -718,7 +718,7 @@ if(has('spins'))set('spins',state.hist.length.toLocaleString());
 if(has('number')){const hl=state.hist.length,n=hl?state.hist[hl-1]:null;set('number',n===null?'–':String(n),n===null?'':isG(n)?'#7fd35f':reds.includes(+n)?'#ff8f88':'');}
 if(has('hot')||has('cold')){const hl=state.hist.length;if(hl){const hc=hotCold(),last={};state.hist.forEach((x,i)=>{last[String(x)]=i;});const since=k=>(k in last)?hl-1-last[k]:hl+1,cold=ALLKEYS.slice().sort((a,b)=>since(b)-since(a))[0];set('hot',hc.hot[0]);set('cold',cold);}else{set('hot','–');set('cold','–');}}}
 headApply();$('oddsv').textContent=ds.L?pctFmt(ds.theory):'–';$('lastv').textContent=ds.runs.length?String(ds.runs[ds.runs.length-1]):'–';
-{const he=$('hist');he.innerHTML=state.hist.slice().reverse().slice(0,12).map(h=>`<span class="pill" style="background:${colorOf(h)}">${h}</span>`).join('');let g=0;while(he.lastChild&&he.scrollWidth>he.clientWidth+1&&g++<12)he.removeChild(he.lastChild);}
+{const he=$('hist');he.innerHTML=hotCold().hot.filter(h=>state.hits[h]>0).map(h=>`<span class="pill" style="background:${colorOf(h==='00'?h:+h)}">${h}</span>`).join('');let g=0;while(he.lastChild&&he.scrollWidth>he.clientWidth+1&&g++<12)he.removeChild(he.lastChild);}
 for(const k in cells){const h=state.hits[k];cells[k].querySelector('.hit').textContent=h?h:'';}
 ['undo','clear','spin','reload','reset','savebtn','delbtn'].forEach(id=>$(id).disabled=spinning);actSync();bgApply();if(!spinning)viewApply();$('rep').disabled=spinning||!state.lastBets||!state.lastBets.length;if(typeof autoSync==='function')autoSync();
 renderSlots();positionDolly();save();}
