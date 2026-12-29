@@ -14,7 +14,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
 <style>
 :root{
   /* layout: one landscape screen. Top stats bar; left column wheel, result, history; right column board, chip rack with actions, saved bets with Spin */
@@ -118,6 +118,9 @@ body.panelmode #wheel{display:none}
 #boardwrap{flex:1;min-height:0;display:flex;align-items:center;justify-content:center}
 #grid{position:relative;flex:none;font-size:17px}
 .cell{position:absolute;border:1px solid var(--cream);display:flex;align-items:center;justify-content:center;color:#fff;font-family:var(--display);font-weight:500;font-size:1em;user-select:none;-webkit-user-select:none;cursor:pointer}
+.cell.hot7>span:first-child,.ob.hot7>span:first-child{font-weight:700;background:rgb(0,255,0);color:#000;line-height:1.1;padding:0 4px;border-radius:4px}
+.ob.hot7[data-col]>span:first-child{padding:0 1px}
+.cell.hot7 .hit{background:#1b1b1a;box-shadow:0 0 0 1px #1b1b1a;border-radius:2px}
 .cell.win{outline:3px solid var(--gold);outline-offset:-3px;box-shadow:inset 0 0 14px 3px rgba(244,200,80,.75)}
 .hit{position:absolute;top:1px;right:3px;font-family:var(--body);font-size:10px;font-weight:400;color:var(--gold);line-height:1}
 .ob{position:absolute;border:1px solid var(--cream);display:flex;align-items:center;justify-content:center;color:#fff;font-family:var(--display);font-size:.78em;font-weight:500;background:var(--green);user-select:none;-webkit-user-select:none;cursor:pointer;white-space:nowrap;overflow:hidden}
@@ -560,7 +563,7 @@ const RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').match
 const dpr=window.devicePixelRatio||1;
 let CW=40,CH=44,OH=26;
 const EMPTY6=()=>[null,null,null,null,null,null];
-const VERSION='118';let auto=null;
+const VERSION='119';let auto=null;
 const CHIPSET=[0.5,1,2,3,5,10,25,50,100,500],DEN0=[1,5,10,25,50,100];let DEN=DEN0.slice();
 const HEAD=[
 {k:'net',n:'Net',g:'Money',d:'Your true win or loss, counting money you added',x:'Balance plus the chips on the table, minus everything you have put in (starting bank and every reload). Green with a plus means you are ahead; red with a minus means you are behind. Example: start with $100, reload $100, balance now $150. Net reads −50.'},
@@ -643,7 +646,10 @@ const grid=$('grid'),cells={},outEl={};
 const colOf=n=>Math.ceil(n/3)-1,rowOf=n=>2-(n-1)%3;
 function mk(n){const d=document.createElement('div');d.className='cell';d.innerHTML=`<span>${n}</span><span class="hit"></span>`;d.style.background=colorOf(n);grid.appendChild(d);cells[n]=d;}
 mk(0);mk('00');for(let n=1;n<=36;n++)mk(n);
-function ob(label,key,nums,pay,bg){const d=document.createElement('div');d.className='ob';if(bg)d.style.background=bg;d.textContent=label;d.addEventListener('click',()=>place({key,nums,pay}));grid.appendChild(d);outEl[key]=d;}
+function ob(label,key,nums,pay,bg){const d=document.createElement('div');d.className='ob';if(bg)d.style.background=bg;const t=document.createElement('span');t.textContent=label;d.appendChild(t);if(key.startsWith('col'))d.dataset.col='';d.hotNums=nums.map(String);d.addEventListener('click',()=>place({key,nums,pay}));grid.appendChild(d);outEl[key]=d;}
+const HOTG=[['doz1','doz2','doz3'],['col0','col1','col2'],['low','high'],['even','odd'],['red','black']];
+/* Hot outside bet: the one in its group with the most hits since the last reset. A tie goes to the one that hit last. */
+function hotOutside(){const out=new Set();HOTG.forEach(g=>{const c=g.map(k=>{const s=new Set(outEl[k].hotNums);let n=0,l=-1;s.forEach(x=>n+=state.hits[x]||0);for(let i=state.hist.length-1;i>=0;i--)if(s.has(String(state.hist[i]))){l=i;break;}return{k,n,l};}).sort((a,b)=>b.n-a.n||b.l-a.l);if(c[0].n>0)out.add(c[0].k);});return out;}
 const all=Array.from({length:36},(_,i)=>i+1);
 [0,1,2].forEach(c=>ob('2 to 1','col'+c,all.filter(n=>(n-1)%3===c),2));
 [1,2,3].forEach(d=>ob(['1st 12','2nd 12','3rd 12'][d-1],'doz'+d,all.filter(n=>Math.ceil(n/12)===d),2));
@@ -719,7 +725,7 @@ if(has('number')){const hl=state.hist.length,n=hl?state.hist[hl-1]:null;set('num
 if(has('hot')||has('cold')){const hl=state.hist.length;if(hl){const hc=hotCold(),last={};state.hist.forEach((x,i)=>{last[String(x)]=i;});const since=k=>(k in last)?hl-1-last[k]:hl+1,cold=ALLKEYS.slice().sort((a,b)=>since(b)-since(a))[0];set('hot',hc.hot[0]);set('cold',cold);}else{set('hot','–');set('cold','–');}}}
 headApply();$('oddsv').textContent=ds.L?pctFmt(ds.theory):'–';$('lastv').textContent=ds.runs.length?String(ds.runs[ds.runs.length-1]):'–';
 {const he=$('hist');he.innerHTML=state.hist.slice().reverse().slice(0,12).map(h=>`<span class="pill" style="background:${colorOf(h)}">${h}</span>`).join('');let g=0;while(he.lastChild&&he.scrollWidth>he.clientWidth+1&&g++<12)he.removeChild(he.lastChild);}
-for(const k in cells){const h=state.hits[k];cells[k].querySelector('.hit').textContent=h?h:'';}
+{const hs=new Set(hotCold().hot),ho=hotOutside();for(const k in cells){const h=state.hits[k];cells[k].querySelector('.hit').textContent=h?h:'';cells[k].classList.toggle('hot7',h>0&&hs.has(k));}for(const k in outEl)outEl[k].classList.toggle('hot7',ho.has(k));}
 ['undo','clear','spin','reload','reset','savebtn','delbtn'].forEach(id=>$(id).disabled=spinning);actSync();bgApply();if(!spinning)viewApply();$('rep').disabled=spinning||!state.lastBets||!state.lastBets.length;if(typeof autoSync==='function')autoSync();
 renderSlots();positionDolly();save();}
 let dollyN=null,dollyT=null,dollyT2=null;
